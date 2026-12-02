@@ -1,0 +1,51 @@
+# ML - same versions as the Colab training (models will not load with other major versions)
+tensorflow==2.21.0
+keras==3.13.2
+torch==2.11.0
+transformers==5.20.2
+spacy==3.8.18
+
+# Faster LayoutLMv3 on CPU (optional: scripts/export_layoutlm_onnx.py, then LAYOUT_BACKEND=auto picks it up)
+onnx>=1.17
+onnxruntime>=1.20
+
+# OCR / PDF / images  (pymupdf 1.26.5: 2.x loads a heavy layout model at import, renders pixel-identical)
+pytesseract==0.3.13
+pymupdf==1.26.5
+opencv-python-headless>=4.9
+pillow>=10.0
+
+# Tax engine
+india-tax-guru==0.2.1
+
+# Web / API
+flask>=3.0
+flask-cors>=4.0
+Flask-Limiter==3.12
+PyJWT==2.10.1
+python-dotenv>=1.0
+waitress==3.0.2
+
+# Database
+sqlalchemy>=2.0
+alembic==1.16.1
+psycopg2-binary>=2.9
+
+# Security / ops
+pyotp==2.9.0            # 2-step login codes (authenticator apps)
+qrcode==8.2             # QR code for adding TaxSync to the authenticator app
+cryptography==44.0.3
+prometheus-client==0.22.1
+
+# Reports (uharfbuzz shapes Hindi text: joins conjuncts like क्ष correctly)
+reportlab==5.0.1
+uharfbuzz==0.57.0
+
+# Export of the extracted values to Excel
+openpyxl>=3.1
+
+# ITR-1 draft: validation against the official schema (taxsync/itr/schema/)
+jsonschema>=4.0
+
+# Testing
+pytest>=8.0
