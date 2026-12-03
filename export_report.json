@@ -1,0 +1,25 @@
+{
+ "model": "C:\\TaxSync-AI\\backend\\models\\layoutlmv3",
+ "windows": 21,
+ "real_pages": true,
+ "torch_ms_per_window": 904.8,
+ "files": {
+  "model.onnx": {
+   "mb": 504.2,
+   "label_agreement": 1.0,
+   "max_logit_diff": 5e-05,
+   "ms_per_window": 770.5,
+   "speedup": 1.17,
+   "ok": true
+  },
+  "model.int8.onnx": {
+   "mb": 248.1,
+   "label_agreement": 0.96871,
+   "max_logit_diff": 9.96923,
+   "ms_per_window": 606.4,
+   "speedup": 1.49,
+   "ok": false
+  }
+ },
+ "recommended": "model.onnx"
+}
