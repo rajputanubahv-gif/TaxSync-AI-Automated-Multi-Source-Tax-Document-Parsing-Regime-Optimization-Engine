@@ -1,0 +1,13 @@
+﻿{
+  "model_file": "taxsync_cnn_sharpen_contrast_v3_phase2.keras",
+  "classes": ["bank_statement", "form16", "form26as", "other"],
+  "image_size": [320, 320],
+  "color": "RGB",
+  "input_range": "0-255 float (do NOT divide by 255, the model rescales internally)",
+  "resize": "squash the whole page 1 to 320x320 (no crop, no padding), cv2.INTER_AREA",
+  "page": "first page only, rendered at 150-200 DPI",
+  "preprocessing_inside_model": "DocPreprocess(mode='sharpen_contrast', amount=0.8, sigma=1.0)",
+  "backbone": "EfficientNetV2-S (ImageNet pretrained), fine-tuned",
+  "dataset": "taxsync_cnn_v3",
+  "scores": {"val": 0.9930, "test_seen": 0.9977, "test_unseen": 0.9065}
+}
