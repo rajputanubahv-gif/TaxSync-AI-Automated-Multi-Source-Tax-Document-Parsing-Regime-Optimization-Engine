@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaxSync AI</title>
+    <meta name="description" content="Reads Form 16, Form 26AS and bank statements and compares the old and new tax regime for AY 2026-27." />
+    <meta name="theme-color" content="#10213a" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <script>
+      // apply the saved / system theme before first paint (no flash)
+      try {
+        var t = localStorage.getItem("taxsync.theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = t;
+      } catch (e) { document.documentElement.dataset.theme = "light"; }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/assets/index-BGHUb-bY.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-mwye55cV.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
