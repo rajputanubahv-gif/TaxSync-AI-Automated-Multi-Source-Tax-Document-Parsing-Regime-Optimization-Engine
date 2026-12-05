@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+/* "Ledger" look: the screen reads like a well-kept tax statement.
+   Ink-blue for actions, ledger-green paper, green only for money coming back, amber for "check this",
+   red for tax still due. Colour always carries meaning; decoration is left out.
+   Token names are shared by every component, values switch with [data-theme]. */
+:root, [data-theme="light"] {
+  --paper: #f2f4f3;          /* faint ledger-paper green-grey */
+  --sheet: #ffffff;
+  --sheet-2: #f6f8f7;
+  --ink: #13202f;
+  --ink-soft: #586575;
+  --rule: #dfe4e6;
+  --rule-strong: #c3cbd0;
+  --primary: #1f4e8c;        /* fountain-pen ink blue */
+  --primary-ink: #ffffff;
+  --primary-soft: #e8eef7;
+  --stone: #a0a9b5;          /* the regime that loses */
+  --verified: #0a7a50;       /* money back, verified */
+  --verified-bg: #e1f1e9;
+  --auto: #0e6f8a;
+  --auto-bg: #dff0f4;
+  --suggest: #9a5b00;
+  --suggest-bg: #fbf0da;
+  --danger: #b42318;
+  --danger-bg: #fbe8e6;
+  --side: #10213a;           /* navy sidebar */
+  --side-ink: #eef2f7;
+  --side-soft: #9eabc0;
+  --side-hover: rgb(255 255 255 / .06);
+  --side-active: rgb(255 255 255 / .10);
+  --side-mark: #8db4f2;
+  --side-rule: rgb(255 255 255 / .10);
+  --shadow: 0 1px 2px rgb(19 32 47 / .06);
+  --shadow-pop: 0 16px 40px -12px rgb(19 32 47 / .28), 0 2px 6px rgb(19 32 47 / .08);
+}
+[data-theme="dark"] {
+  --paper: #0d131a;
+  --sheet: #131b24;
+  --sheet-2: #19232e;
+  --ink: #e5eaf0;
+  --ink-soft: #93a0af;
+  --rule: #24303d;
+  --rule-strong: #344353;
+  --primary: #86aef0;
+  --primary-ink: #0d131a;
+  --primary-soft: #172a44;
+  --stone: #5f6b79;
+  --verified: #45c08b;
+  --verified-bg: #0f2a1f;
+  --auto: #5cc0d6;
+  --auto-bg: #0f2630;
+  --suggest: #e0a645;
+  --suggest-bg: #2e2410;
+  --danger: #f07b70;
+  --danger-bg: #36191a;
+  --side: #0a0f15;
+  --side-ink: #e5eaf0;
+  --side-soft: #8794a5;
+  --side-hover: rgb(255 255 255 / .05);
+  --side-active: rgb(255 255 255 / .08);
+  --side-mark: #86aef0;
+  --side-rule: rgb(255 255 255 / .08);
+  --shadow: 0 1px 2px rgb(0 0 0 / .4);
+  --shadow-pop: 0 18px 44px -12px rgb(0 0 0 / .7), 0 2px 6px rgb(0 0 0 / .4);
+}
+
+@theme {
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans Devanagari", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-display: "IBM Plex Sans", "IBM Plex Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-sheet-2: var(--sheet-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-soft: var(--primary-soft);
+  --color-stone: var(--stone);
+  --color-verified: var(--verified);
+  --color-verified-bg: var(--verified-bg);
+  --color-auto: var(--auto);
+  --color-auto-bg: var(--auto-bg);
+  --color-suggest: var(--suggest);
+  --color-suggest-bg: var(--suggest-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-side: var(--side);
+  --color-side-ink: var(--side-ink);
+  --color-side-soft: var(--side-soft);
+  --color-side-hover: var(--side-hover);
+  --color-side-active: var(--side-active);
+  --color-side-mark: var(--side-mark);
+  --color-side-rule: var(--side-rule);
+  --shadow-card: var(--shadow);
+  --shadow-pop: var(--shadow-pop);
+}
+
+html { background: var(--paper); color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { letter-spacing: -0.01em; }
+.num { font-variant-numeric: tabular-nums lining-nums; letter-spacing: -0.01em; }
+@layer base {   /* in a layer so utilities such as outline-none / bg-transparent still win */
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+  input, select { background: var(--sheet); color: var(--ink); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* accounting convention: a single rule above a total, a double rule under the final figure */
+.ledger-total { display: inline-block; border-bottom: 6px double currentColor; padding-bottom: .08em; line-height: 1.05; }
+.row-total { border-top: 1px solid var(--ink); }
+.row-final { border-bottom: 3px double var(--ink); }
+
+@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.bar-grow { transform-origin: bottom; animation: grow 700ms cubic-bezier(.2,.8,.2,1) both; }
+
+/* page change: one short fade + lift, nothing else moves on its own */
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.page-in { animation: page-in 260ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+.toast-in { animation: toast-in 220ms ease-out both; }
+@keyframes palette-in { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
+.palette-in { animation: palette-in 160ms ease-out both; }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--sheet-2) 0%, var(--rule) 50%, var(--sheet-2) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* range sliders in the brand colour */
+input[type="range"] { accent-color: var(--primary); }
+input[type="range"].slider { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: var(--rule); }
+input[type="range"].slider::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--sheet); border: 3px solid var(--primary); box-shadow: var(--shadow); cursor: grab; }
+input[type="range"].slider::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--sheet);
+  border: 3px solid var(--primary); cursor: grab; }
+
+/* document viewer boxes */
+.ai-box { position: absolute; border-radius: 3px; background: color-mix(in oklab, var(--c) 9%, transparent);
+  outline: 1.5px solid color-mix(in oklab, var(--c) 80%, transparent); outline-offset: 1.5px;
+  transition: opacity 160ms, background 160ms, box-shadow 160ms; cursor: help; }
+.ai-box:focus-visible { outline-offset: 1.5px; }
+.has-focus .ai-box { opacity: .28; }
+.has-focus .ai-box.on { opacity: 1; }
+.ai-box.on { background: color-mix(in oklab, var(--c) 22%, transparent); outline-width: 2.5px; z-index: 2;
+  box-shadow: 0 0 0 6px color-mix(in oklab, var(--c) 22%, transparent); animation: box-pulse 1.4s ease-in-out infinite; }
+@keyframes box-pulse { 50% { box-shadow: 0 0 0 10px color-mix(in oklab, var(--c) 8%, transparent); } }
